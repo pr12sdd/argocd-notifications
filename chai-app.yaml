@@ -1,0 +1,22 @@
+kind: Application
+apiVersion: argoproj.io/v1alpha1
+metadata:
+  name: chai-app-application
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-health-degraded.email: "prakashkumar5332@gmail.com"
+    notifications.argoproj.io/subscribe.on-deployed.email: "prakashkumar5332@gmail.com"
+spec:
+  project: frontend-project
+  source:
+    repoURL: https://github.com/pr12sdd/chai-app.git
+    targetRevision: master
+    path: .
+  destination:
+    server: https://172.31.13.29:33983
+    namespace: chai-app
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+
